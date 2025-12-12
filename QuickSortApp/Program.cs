@@ -10,7 +10,7 @@ namespace QuickSortApp
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
+            ApplicationConfiguration.Initialize(); // o Application.EnableVisualStyles()/SetCompatibleTextRenderingDefault(false)
             Application.Run(new MainForm());
         }
     }

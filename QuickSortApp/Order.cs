@@ -7,71 +7,75 @@ using System.Threading.Tasks;
 namespace QuickSortApp
 {
 
-  public class Order
-  {
+    using System;
 
-    public static long SwapCount = 0;
-    public static long ComparisonCount = 0;
-    
-    public static void QuickSort(int[] array, int leftIndex, int rightIndex)
+    public class Order
     {
-      var i = leftIndex;
-      var j = rightIndex;
+        // Contadores públicos (puedes consultarlos después de ordenar)
+        public static long SwapCount = 0;
+        public static long ComparisonCount = 0;
 
-      // Select pivot (middle element)
-      var pivot = array[leftIndex + (rightIndex - leftIndex) / 2];
+        // Random estático para evitar que se regenere con la misma semilla si se llama rápido varias veces
+        private static readonly Random rnd = new Random();
 
-      while (i <= j)
-      {
-        // Increment comparison count for the while checks below
-        ComparisonCount++;
-        while (array[i] < pivot)
+        /// <summary>
+        /// Implementación de Gnome Sort que usa los contadores SwapCount y ComparisonCount.
+        /// </summary>
+        public static void GnomeSort(int[] array)
         {
-          i++;
-          ComparisonCount++;
+            int index = 0;
+
+            // Recorremos el array hasta ordenar
+            while (index < array.Length)
+            {
+                // (opcional) contar la comprobación del while si quieres medirla:
+                ComparisonCount++; // cuenta la comprobación index < array.Length
+
+                // Si estamos en la primera posición, avanzamos
+                if (index == 0)
+                {
+                    index++;
+                    continue;
+                }
+
+                // Comparamos el elemento actual con el anterior
+                ComparisonCount++; // cuenta la comparación array[index] >= array[index - 1]
+                if (array[index] >= array[index - 1])
+                {
+                    // si está en orden, avanzamos
+                    index++;
+                }
+                else
+                {
+                    // si no, intercambiamos y retrocedemos
+                    Exchange(array, index, index - 1);
+                    index--;
+                }
+            }
         }
 
-        ComparisonCount++;
-        while (array[j] > pivot)
+        /// <summary>
+        /// Intercambia dos elementos en el array y actualiza el contador de swaps.
+        /// </summary>
+        private static void Exchange(int[] array, int index1, int index2)
         {
-          j--;
-          ComparisonCount++;
+            if (index1 == index2) return;
+
+            int temp = array[index1];
+            array[index1] = array[index2];
+            array[index2] = temp;
+
+            // Incrementar contador global de swaps
+            SwapCount++;
         }
 
-        if (i <= j)
-        {
-          // Swap elements
-          Exchange(array, i, j);
-          i++;
-          j--;
-        }
-      }
-
-      // Recursive calls
-      if (leftIndex < j)
-        QuickSort(array, leftIndex, j);
-
-      if (i < rightIndex)
-        QuickSort(array, i, rightIndex);
+     
+     
     }
 
-    /// <summary>
-    /// Helper method to swap two elements in an array.
-    /// </summary>
-    private static void Exchange(int[] array, int index1, int index2)
-    {
-      if (index1 == index2) return;
-
-      int temp = array[index1];
-      array[index1] = array[index2];
-      array[index2] = temp;
-
-      // Increment global swap counter
-      SwapCount++;
-    }
 
 
-
-  }
 
 }
+
+

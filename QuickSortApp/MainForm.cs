@@ -15,8 +15,9 @@ namespace QuickSortApp
 
     public MainForm()
     {
-      InitializeComponent();
-    }
+            InitializeComponent();
+        
+      }
 
     private void InitializeComponent()
     {
@@ -185,7 +186,7 @@ namespace QuickSortApp
       lblSortedTitle.Name = "lblSortedTitle";
       lblSortedTitle.Size = new Size(274, 30);
       lblSortedTitle.TabIndex = 1;
-      lblSortedTitle.Text = "Sorted Array (QuickSort)";
+      lblSortedTitle.Text = "Sorted Array (GnomeSort)";
       lblSortedTitle.TextAlign = ContentAlignment.MiddleCenter;
       // 
       // MainForm
@@ -242,12 +243,12 @@ namespace QuickSortApp
       // 3. Execution & Measurement
       Stopwatch stopwatch = new Stopwatch();
       stopwatch.Start();
-      
-      // CLONE array to keep the original for comparison if needed, 
-      // though here we just sort 'numbers' in place.
-      Order.QuickSort(numbers, 0, numbers.Length - 1);
 
-      stopwatch.Stop();
+            // CLONE array to keep the original for comparison if needed, 
+            // though here we just sort 'numbers' in place.
+            Order.GnomeSort(numbers);
+
+            stopwatch.Stop();
 
       // 4. Display Sorted Results
       lbSorted.BeginUpdate();
