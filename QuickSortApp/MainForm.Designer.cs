@@ -19,5 +19,6 @@
     private SplitContainer splitContainer;
     private Panel leftPanel;
     private Panel rightPanel;
-  }
+        private ComboBox cmbMetodos;
+    }
 }
